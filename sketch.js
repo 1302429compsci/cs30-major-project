@@ -542,6 +542,7 @@ class Player {
       let offsetY = Math.floor(abs(spellTarget.y - this.playY));
       let offsetXY = Math.floor(Math.hypot(offsetX, offsetY));
       // do some stuff to figure out what square on the grid is closest to the hypotenuse of the target line
+      // bresenham's line algorithm in other repo for today
 
       for (let y = 0; y < offsetY; y++) {
         for (let x = 0; x < offsetX; x++) {
