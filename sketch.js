@@ -3,8 +3,9 @@
 // Month Day, 2027
 //
 // Extra for Experts:
-// - Worked with classes as per usual (almost starting to wonder how long I can get away with using classes as my expert card)
-// - Worked with switch/case, which was very useful in making the spell list look slightly more readable
+// 
+
+// Bresenham's Line Algorithm (the bottommost one is the one I used): https://en.wikipedia.org/wiki/Bresenham%27s_line_algorithm
 
 
 // constants related to the player
@@ -536,34 +537,41 @@ class Player {
     }
   }
 
+  // Bresenham's line algorithm, transcribed into javascript, grabbed from wikipedia
   gridLine() {
-    if (spellTarget.x !== undefined) {
-      let offsetX = Math.floor(abs(spellTarget.x - this.playX));
-      let offsetY = Math.floor(abs(spellTarget.y - this.playY));
-      let offsetXY = Math.floor(Math.hypot(offsetX, offsetY));
-      // do some stuff to figure out what square on the grid is closest to the hypotenuse of the target line
-      // bresenham's line algorithm in other repo for today
-
-      for (let y = 0; y < offsetY; y++) {
-        for (let x = 0; x < offsetX; x++) {
-          if (true) {
-            image(targetImg, x * cellSize, y * cellSize, cellSize, cellSize);
+    if (spellTarget.x !== undefined && spellTarget.y < rows && spellTarget.x < cols && spellTarget.y >= 0 && spellTarget.x >= 0) {
+      let x0 = this.playX;
+      let y0 = this.playY;
+      let dx = abs(spellTarget.x - x0);
+      let sx = x0 < spellTarget.x ? 1 : -1;
+      let dy = -abs(spellTarget.y - y0);
+      let sy = y0 < spellTarget.y ? 1 : -1;
+      let error = dx + dy;
+      let e2;
+      
+      while (true) {
+        
+        e2 = 2 * error;
+        if (e2 >= dy) {
+          if (x0 === spellTarget.x) {
+            break;
+          }
+          else {
+            error = error + dy;
+            x0 = x0 + sx;
           }
         }
+        if (e2 <= dx) {
+          if (y0 === spellTarget.y) {
+            break;
+          }
+          else {
+            error = error + dx;
+            y0 = y0 + sy;
+          }
+        }
+        image(targetImg, x0 * cellSize, y0 * cellSize, cellSize, cellSize);
       }
-      // if (Math.max(abs(offsetX), abs(offsetY)) === offsetX) {
-      //   if 
-      //   for (let y = 0; y < offsetY; y++) {
-      //     for (let x = 0; x < offsetX; x++) {
-      //       if (y >= this.playY && y <= spellTarget.y || y <= this.playY && y >= spellTarget.y) {
-      //         image(targetImg, x * cellSize, y * cellSize, cellSize, cellSize);
-      //       }
-      //     }
-      //   }
-      // }
-      // else {
-
-      // }
     }
   }
 
