@@ -9,7 +9,8 @@
 
 
 // constants related to the player
-const DEFAULT_PLAYER_SPEED = 500;
+const WIZARD_SPEED = 500;
+const FIGHTER_SPEED = 250;
 
 // constants relating to grid tiles
 const GRASS_TILE = 0;

@@ -11,11 +11,19 @@ class Player {
     // determine some other statistics based on the player's role
     switch(this.role) {
       case "wizard":
-        this.playSpeed = DEFAULT_PLAYER_SPEED;
+        this.playSpeed = WIZARD_SPEED;
         this.playMaxHp = 100;
         this.playHp = 100;
         this.playMaxMana = 1000;
         this.playMana = 1000;
+        break;
+      case "fighter":
+        this.playSpeed = FIGHTER_SPEED;
+        this.playMaxHp = 500;
+        this.playHp = 500;
+        this.playMaxMana = 0;
+        this.playMana = 0;
+        break;
     }
   }
 
@@ -54,19 +62,32 @@ class Player {
 
   // determine the move speed of the player, otherwise known as the duration they must wait until they can move
   currentPlayerSpeed() {
+    // wizard moving
     // if under the effects of the swim spell, halve their wait timer while in water
     if (playerAquatic && prevTile === WATER_TILE) {
-      this.playSpeed = DEFAULT_PLAYER_SPEED / 2;
+      this.playSpeed = WIZARD_SPEED / 2;
     }
     // otherwise water slows them down by double
     else if (prevTile === WATER_TILE) {
-      this.playSpeed = DEFAULT_PLAYER_SPEED * 2;
+      this.playSpeed = WIZARD_SPEED * 2;
     }
     // otherwise just make the player move at normal speed
     else {
-      this.playSpeed = DEFAULT_PLAYER_SPEED;
+      this.playSpeed = WIZARD_SPEED;
     }
-
+    // fighter moving
+    // if swim effect is active
+    if (playerAquatic && prevTile === WATER_TILE) {
+      this.playSpeed = FIGHTER_SPEED / 2;
+    }
+    // normal water speed
+    else if (prevTile === WATER_TILE) {
+      this.playSpeed = FIGHTER_SPEED * 2;
+    }
+    // normal speed
+    else {
+      this.playSpeed = FIGHTER_SPEED;
+    }
   }
 
   // manage a bunch of currently useless stat bars
