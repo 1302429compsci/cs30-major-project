@@ -134,7 +134,7 @@ class Player {
   // the spell casting function
   castSpell(spell) {
     // if the player has designated a target for their spells
-    if (spellTarget.y && spellTarget.x) {
+    if (spellTarget.x !== undefined && spellTarget.y < rows && spellTarget.x < cols && spellTarget.y >= 0 && spellTarget.x >= 0) {
       // check what spell the player chose, with all names becoming lowercase
       switch (spell.toLowerCase()) {
         // spell that removes all traces of water from a tile

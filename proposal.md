@@ -2,23 +2,28 @@
 
 ## Description
 
-A chaos focused rpg monster battler where players can join a lobby together, and fight progressively more difficult waves of monsters together until everyone inevitably dies. Players can pick a multitude of different roles  to try and  keep the run going as long as possible. The map is randomly generated each round as to keep things fresh, with many different options of map tiles that have unique interactions with the players and their abilities.
+A chaos focused roguelike monster battler where players can fight progressively more difficult waves of monsters until they inevitably die. Players can pick a multitude of different roles to try and keep the run going as long as possible. The map is randomly generated each round as to keep things fresh, with many different options of map tiles that have unique interactions with the players and their abilities.
 
 ## Needs To Have List
 
-- multiple player roles (akin to rpg classes, such as wizard, fighter, etc) that all have different gimmicks
+- multiple player roles akin to rpg classes, that all have different gimmicks
+    - wizards should have more fleshed out spellcasting, with the ability to select what kind of spell targeting they'd like (line, AoE, self, etc) along with the spell itself
+    - fighters should have higher health and shorter range, with more focus on dealing high damage to a single target, with options of different swings and sword attacks
 - a select screen where the role you play can be selected
 - a working monster ai that doesn't get stuck on everything and can target players
-- multiple kinds of creatures to fight, each with different attacks, health, and resistances
 - a wave system that progressively makes encounters more difficult over time
-- some way to differentiate all the different players
-- wizards should have more fleshed out spellcasting, with the ability to select what kind of spell targeting they'd like (line, AoE, self, etc) along with the spell itself
 - more options for tiles spawning on the map
 - title screen, select screen, in game, and game over sounds should be added
 
 ## Nice To Have List
 
+- more player role ideas (two is nice to have for needs to have, but here's two more if I have time)
+    - a ranger/long ranged role, with less variety in terms of attacks compared to the wizard, but are faster and bulkier
+    - a wizard/fighter mix, with limited spellcasting capabilities in a lesser range and limited spell list, but with higher bulk and access to some fighter attacks
+- multiple kinds of creatures to fight, each with different attacks, health, and resistances
+- modifiers for lesser powered creatures to make them still keep up in later waves
 - multiplayer, with a hosted lobby system, where the host can decide how many players per lobby and start whenever they choose
+- some way to differentiate all the different players in multiplayer
 - some kind of currency for skins and character customization, to further differentiate players and to look cool
 - player bots that can be added to a match
 - different gamemodes, such as a gamemode where a player can control the monsters against other players
