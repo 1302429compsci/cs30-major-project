@@ -75,7 +75,7 @@ async function setup() {
   targetImg = await loadImage("target.png");
 
   // set up the player
-  playerChar = new Player(10, 19, "wizard");
+  playerChar = new Wizard(10, 19);
   playerChar.spawn();
 
 }

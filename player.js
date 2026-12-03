@@ -4,27 +4,9 @@
 class Player {
 
   // construct a new player with their coordinates and their role (more will be added other than just wizard, hopefully later)
-  constructor(playX, playY, role) {
+  constructor(playX, playY) {
     this.playX = playX;
     this.playY = playY;
-    this.role = role;
-    // determine some other statistics based on the player's role
-    switch(this.role) {
-      case "wizard":
-        this.playSpeed = WIZARD_SPEED;
-        this.playMaxHp = 100;
-        this.playHp = 100;
-        this.playMaxMana = 1000;
-        this.playMana = 1000;
-        break;
-      case "fighter":
-        this.playSpeed = FIGHTER_SPEED;
-        this.playMaxHp = 500;
-        this.playHp = 500;
-        this.playMaxMana = 0;
-        this.playMana = 0;
-        break;
-    }
   }
 
   // the movement function
@@ -60,96 +42,27 @@ class Player {
     playerCanMove = !playerCanMove;
   }
 
-  // determine the move speed of the player, otherwise known as the duration they must wait until they can move
-  currentPlayerSpeed() {
-    // wizard moving
-    // if under the effects of the swim spell, halve their wait timer while in water
-    if (playerAquatic && prevTile === WATER_TILE) {
-      this.playSpeed = WIZARD_SPEED / 2;
-    }
-    // otherwise water slows them down by double
-    else if (prevTile === WATER_TILE) {
-      this.playSpeed = WIZARD_SPEED * 2;
-    }
-    // otherwise just make the player move at normal speed
-    else {
-      this.playSpeed = WIZARD_SPEED;
-    }
-    // fighter moving
-    // if swim effect is active
-    if (playerAquatic && prevTile === WATER_TILE) {
-      this.playSpeed = FIGHTER_SPEED / 2;
-    }
-    // normal water speed
-    else if (prevTile === WATER_TILE) {
-      this.playSpeed = FIGHTER_SPEED * 2;
-    }
-    // normal speed
-    else {
-      this.playSpeed = FIGHTER_SPEED;
-    }
-  }
+  // // debug for later
+  // spellLine() {
+  //   if (spellTarget.x !== undefined) {
+  //     let targetX = spellTarget.x * cellSize + cellSize/2;
+  //     let targetY = spellTarget.y * cellSize + cellSize/2;
+  //     line(targetX, targetY, this.playX * cellSize + cellSize/2, this.playY * cellSize + cellSize/2);
+  //   }
+  // }
 
-  // manage a bunch of currently useless stat bars
-  playerStatBars() {
-    // the HP bar, fill a background bar behind it with red, then fill their current HP in green
-    fill(255, 0, 0);
-    rect(cols * cellSize, 0, cellSize, windowHeight);
-    fill(0, 255, 0);
-    rect(cols * cellSize, height, cellSize, -height * (this.playHp/this.playMaxHp));
+} // End Player Class
 
-    // the Mana bar, fill the background bar with grey, then the amount of mana the player has in blue
-    fill(150, 150, 150);
-    rect((cols + 1) * cellSize, 0, cellSize, windowHeight);
-    fill(0, 0, 255);
-    rect((cols + 1) * cellSize, height, cellSize, -height * (this.playMana/this.playMaxMana));
-  }
+class Wizard extends Player {
 
-  // debug for later
-  spellLine() {
-    if (spellTarget.x !== undefined) {
-      let targetX = spellTarget.x * cellSize + cellSize/2;
-      let targetY = spellTarget.y * cellSize + cellSize/2;
-      line(targetX, targetY, this.playX * cellSize + cellSize/2, this.playY * cellSize + cellSize/2);
-    }
-  }
-
-  // Bresenham's line algorithm, transcribed into javascript, grabbed from wikipedia
-  gridLine() {
-    if (spellTarget.x !== undefined && spellTarget.y < rows && spellTarget.x < cols && spellTarget.y >= 0 && spellTarget.x >= 0) {
-      let x0 = this.playX;
-      let y0 = this.playY;
-      let dx = abs(spellTarget.x - x0);
-      let sx = x0 < spellTarget.x ? 1 : -1;
-      let dy = -abs(spellTarget.y - y0);
-      let sy = y0 < spellTarget.y ? 1 : -1;
-      let error = dx + dy;
-      let e2;
-      
-      while (true) {
-        
-        e2 = 2 * error;
-        if (e2 >= dy) {
-          if (x0 === spellTarget.x) {
-            break;
-          }
-          else {
-            error = error + dy;
-            x0 = x0 + sx;
-          }
-        }
-        if (e2 <= dx) {
-          if (y0 === spellTarget.y) {
-            break;
-          }
-          else {
-            error = error + dx;
-            y0 = y0 + sy;
-          }
-        }
-        image(targetImg, x0 * cellSize, y0 * cellSize, cellSize, cellSize);
-      }
-    }
+  constructor(playX, playY) {
+    super(playX);
+    super(playY);
+    this.playSpeed = WIZARD_SPEED;
+    this.playMaxHp = 100;
+    this.playHp = 100;
+    this.playMaxMana = 1000;
+    this.playMana = 1000;
   }
 
   // the spell casting function
@@ -265,4 +178,112 @@ class Player {
     }
   }
 
-} // End Player Class
+  // determine the move speed of the player, otherwise known as the duration they must wait until they can move
+  currentPlayerSpeed() {
+    // if under the effects of the swim spell, halve their wait timer while in water
+    if (playerAquatic && prevTile === WATER_TILE) {
+      this.playSpeed = WIZARD_SPEED / 2;
+    }
+    // otherwise water slows them down by double
+    else if (prevTile === WATER_TILE) {
+      this.playSpeed = WIZARD_SPEED * 2;
+    }
+    // otherwise just make the player move at normal speed
+    else {
+      this.playSpeed = WIZARD_SPEED;
+    }
+  }
+
+  // Bresenham's line algorithm, transcribed into javascript, grabbed from wikipedia
+  gridLine() {
+    if (spellTarget.x !== undefined && spellTarget.y < rows && spellTarget.x < cols && spellTarget.y >= 0 && spellTarget.x >= 0) {
+      let x0 = this.playX;
+      let y0 = this.playY;
+      let dx = abs(spellTarget.x - x0);
+      let sx = x0 < spellTarget.x ? 1 : -1;
+      let dy = -abs(spellTarget.y - y0);
+      let sy = y0 < spellTarget.y ? 1 : -1;
+      let error = dx + dy;
+      let e2;
+      
+      while (true) {
+        
+        e2 = 2 * error;
+        if (e2 >= dy) {
+          if (x0 === spellTarget.x) {
+            break;
+          }
+          else {
+            error = error + dy;
+            x0 = x0 + sx;
+          }
+        }
+        if (e2 <= dx) {
+          if (y0 === spellTarget.y) {
+            break;
+          }
+          else {
+            error = error + dx;
+            y0 = y0 + sy;
+          }
+        }
+        image(targetImg, x0 * cellSize, y0 * cellSize, cellSize, cellSize);
+      }
+    }
+  }
+
+  // manage a bunch of currently useless stat bars
+  playerStatBars() {
+    // the HP bar, fill a background bar behind it with red, then fill their current HP in green
+    fill(255, 0, 0);
+    rect(cols * cellSize, 0, cellSize, windowHeight);
+    fill(0, 255, 0);
+    rect(cols * cellSize, height, cellSize, -height * (this.playHp/this.playMaxHp));
+
+    // the Mana bar, fill the background bar with grey, then the amount of mana the player has in blue
+    fill(150, 150, 150);
+    rect((cols + 1) * cellSize, 0, cellSize, windowHeight);
+    fill(0, 0, 255);
+    rect((cols + 1) * cellSize, height, cellSize, -height * (this.playMana/this.playMaxMana));
+  }
+
+}
+
+class Fighter extends Player {
+  
+  constructor(playX, playY) {
+    super(playX);
+    super(playY);
+    this.playSpeed = FIGHTER_SPEED;
+    this.playMaxHp = 500;
+    this.playHp = 500;
+    this.playMaxMana = 0;
+    this.playMana = 0;
+  }
+
+  // determine the move speed of the player, otherwise known as the duration they must wait until they can move
+  currentPlayerSpeed() {
+    // if swim effect is active
+    if (playerAquatic && prevTile === WATER_TILE) {
+      this.playSpeed = FIGHTER_SPEED / 2;
+    }
+    // normal water speed
+    else if (prevTile === WATER_TILE) {
+      this.playSpeed = FIGHTER_SPEED * 2;
+    }
+    // normal speed
+    else {
+      this.playSpeed = FIGHTER_SPEED;
+    }
+  }
+
+  // manage a bunch of currently useless stat bars
+  playerStatBars() {
+    // the HP bar, fill a background bar behind it with red, then fill their current HP in green
+    fill(255, 0, 0);
+    rect(cols * cellSize, 0, cellSize, windowHeight);
+    fill(0, 255, 0);
+    rect(cols * cellSize, height, cellSize, -height * (this.playHp/this.playMaxHp));
+  }
+
+}
