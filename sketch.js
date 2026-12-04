@@ -41,6 +41,7 @@ let waterImg;
 let rockImg;
 let fireImg;
 let playWizImg;
+// let playFightImg;
 let targetImg;
 
 // all player based variables, along with the player's spell target and their previous tile
@@ -75,7 +76,8 @@ async function setup() {
   targetImg = await loadImage("target.png");
 
   // set up the player
-  playerChar = new Wizard(10, 19);
+  // playerChar = new Wizard(10, 19, "wiz");
+  playerChar = new Fighter(10, 19, "fight");
   playerChar.spawn();
 
 }
@@ -108,7 +110,6 @@ function displayGameState() {
   else if (gameState === PLAYING_GAME) {
     background(100, 150, 0);
     displayGrid();
-    playerChar.spellLine(); // debug please ignore
     playerChar.gridLine();
     playerChar.playerStatBars();
   }

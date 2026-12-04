@@ -4,9 +4,10 @@
 class Player {
 
   // construct a new player with their coordinates and their role (more will be added other than just wizard, hopefully later)
-  constructor(playX, playY) {
+  constructor(playX, playY, role) {
     this.playX = playX;
     this.playY = playY;
+    this.role = role;
   }
 
   // the movement function
@@ -55,9 +56,8 @@ class Player {
 
 class Wizard extends Player {
 
-  constructor(playX, playY) {
-    super(playX);
-    super(playY);
+  constructor(playX, playY, role) {
+    super(playX, playY, role);
     this.playSpeed = WIZARD_SPEED;
     this.playMaxHp = 100;
     this.playHp = 100;
@@ -251,9 +251,8 @@ class Wizard extends Player {
 
 class Fighter extends Player {
   
-  constructor(playX, playY) {
-    super(playX);
-    super(playY);
+  constructor(playX, playY, role) {
+    super(playX, playY, role);
     this.playSpeed = FIGHTER_SPEED;
     this.playMaxHp = 500;
     this.playHp = 500;
@@ -275,6 +274,11 @@ class Fighter extends Player {
     else {
       this.playSpeed = FIGHTER_SPEED;
     }
+  }
+
+  // this is here to prevent other things from breaking
+  gridLine() {
+    return;
   }
 
   // manage a bunch of currently useless stat bars
