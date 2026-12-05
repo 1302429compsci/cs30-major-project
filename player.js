@@ -63,6 +63,7 @@ class Wizard extends Player {
     this.playHp = 100;
     this.playMaxMana = 1000;
     this.playMana = 1000;
+    this.targetType = "none";
   }
 
   // the spell casting function
@@ -196,13 +197,19 @@ class Wizard extends Player {
 
   // Bresenham's line algorithm, transcribed into javascript, grabbed from wikipedia
   gridLine() {
-    if (spellTarget.x !== undefined && spellTarget.y < rows && spellTarget.x < cols && spellTarget.y >= 0 && spellTarget.x >= 0) {
+    let mX = Math.floor(mouseX/cellSize);
+    let mY = Math.floor(mouseY/cellSize);
+    if (mY < rows && mX < cols && mY >= 0 && mX >= 0) {
       let x0 = this.playX;
       let y0 = this.playY;
-      let dx = abs(spellTarget.x - x0);
-      let sx = x0 < spellTarget.x ? 1 : -1;
-      let dy = -abs(spellTarget.y - y0);
-      let sy = y0 < spellTarget.y ? 1 : -1;
+      // let dx = abs(spellTarget.x - x0);
+      let dx = abs(mX - x0);
+      // let sx = x0 < spellTarget.x ? 1 : -1;
+      let sx = x0 < mX ? 1 : -1;
+      // let dy = -abs(spellTarget.y - y0);
+      let dy = -abs(mY - y0);
+      // let sy = y0 < spellTarget.y ? 1 : -1;
+      let sy = y0 < mY ? 1 : -1;
       let error = dx + dy;
       let e2;
       
@@ -210,7 +217,8 @@ class Wizard extends Player {
         
         e2 = 2 * error;
         if (e2 >= dy) {
-          if (x0 === spellTarget.x) {
+          // if (x0 === spellTarget.x) {
+          if (x0 === mX) {
             break;
           }
           else {
@@ -219,7 +227,8 @@ class Wizard extends Player {
           }
         }
         if (e2 <= dx) {
-          if (y0 === spellTarget.y) {
+          // if (y0 === spellTarget.y) {
+          if (y0 === mY) {
             break;
           }
           else {
@@ -245,6 +254,27 @@ class Wizard extends Player {
     rect((cols + 1) * cellSize, 0, cellSize, windowHeight);
     fill(0, 0, 255);
     rect((cols + 1) * cellSize, height, cellSize, -height * (this.playMana/this.playMaxMana));
+  }
+
+  surroundCursor() {
+    let mX = Math.floor(mouseX/cellSize);
+    let mY = Math.floor(mouseY/cellSize);
+    for (let i = -1; i <= 1; i++) {
+      for (let j = -1; j <= 1; j++) {
+        if (mY + i < rows && mX + j < cols && mY + i >= 0 && mX + j >= 0) {
+          image(targetImg, (mX + j) * cellSize, (mY + i) * cellSize, cellSize, cellSize);
+        }
+      }
+    }
+  }
+
+  targetingMode() {
+    if (this.targetType === "line") {
+      this.gridLine();
+    }
+    else if (this.targetType === "AoE") {
+      this.surroundCursor();
+    }
   }
 
 }

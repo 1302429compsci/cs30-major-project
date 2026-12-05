@@ -76,8 +76,8 @@ async function setup() {
   targetImg = await loadImage("target.png");
 
   // set up the player
-  // playerChar = new Wizard(10, 19, "wiz");
-  playerChar = new Fighter(10, 19, "fight");
+  playerChar = new Wizard(10, 19, "wiz");
+  // playerChar = new Fighter(10, 19, "fight");
   playerChar.spawn();
 
 }
@@ -110,8 +110,8 @@ function displayGameState() {
   else if (gameState === PLAYING_GAME) {
     background(100, 150, 0);
     displayGrid();
-    playerChar.gridLine();
-    playerChar.playerStatBars();
+    playerChar.targetingMode();
+    // playerChar.playerStatBars();
   }
   // the game over screen, just the last frame of the playing game screen with game over on it
   else if (gameState === GAME_OVER) {
@@ -183,10 +183,10 @@ function displayGrid() {
         image(fireImg, x * cellSize, y * cellSize, cellSize, cellSize);
       }
 
-      // display the target tile of the player's next spell
-      if (spellTarget.x !== undefined && y === spellTarget.y && x === spellTarget.x) {
-        image(targetImg, x * cellSize, y * cellSize, cellSize, cellSize);
-      }
+      // // display the target tile of the player's next spell
+      // if (spellTarget.x !== undefined && y === spellTarget.y && x === spellTarget.x) {
+      //   image(targetImg, x * cellSize, y * cellSize, cellSize, cellSize);
+      // }
     }
   }
 
@@ -347,6 +347,12 @@ function keyPressed() {
     if (key === "e") {
       let spellCast = prompt("Abracadabra alakazam you cast:");
       playerChar.castSpell(spellCast);
+    }
+    if (keyIsDown("1")) {
+      playerChar.targetType = "line";
+    }
+    if (keyIsDown("2")) {
+      playerChar.targetType = "AoE";
     }
     // if W and D were pressed move diagonally right up
     if (keyIsDown("w") && keyIsDown("d")) {
