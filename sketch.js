@@ -38,6 +38,9 @@ let backgroundColors = {red: 150, blue: 150, green: 150};
 // all images used in the game
 let grassImg;
 let waterImg;
+let waterOneImg;
+let waterTwoImg;
+let waterSurroundImg;
 let rockImg;
 let fireImg;
 let playWizImg;
@@ -70,6 +73,9 @@ async function setup() {
   // load all images
   grassImg = await loadImage("grass.png");
   waterImg = await loadImage("water.png");
+  waterOneImg = await loadImage("water-one.png");
+  waterTwoImg = await loadImage("water-two.png");
+  waterSurroundImg = await loadImage("water-surround.png");
   rockImg = await loadImage("rock.png");
   fireImg = await loadImage("fire.png");
   playWizImg = await loadImage("wizard.png");
@@ -147,6 +153,13 @@ function displayGrid() {
       }
       // if the tile is water
       else if (grid[y][x] === WATER_TILE) {
+        displayAccountingForNeighbours(x, y, WATER_TILE);
+        if (grid[y-1][x] === WATER_TILE && grid[y+1][x] === WATER_TILE && grid[y][x-1] === WATER_TILE && grid[y][x+1] === WATER_TILE) {
+          image(waterImg, x * cellSize, y * cellSize, cellSize, cellSize);
+        }
+        else if (grid[y-1][x] === WATER_TILE && grid[y+1][x] === WATER_TILE && grid[y][x-1] === WATER_TILE && grid[y][x+1] === WATER_TILE) {
+          image(waterSurroundImg, x * cellSize, y * cellSize, cellSize, cellSize);
+        }
         image(grassImg, x * cellSize, y * cellSize, cellSize, cellSize);
         image(waterImg, x * cellSize, y * cellSize, cellSize, cellSize);
       }
@@ -448,4 +461,18 @@ function shiftBackgroundColor() {
   backgroundColors.green += random(-2, 2);
   backgroundColors.blue += random(-2, 2);
 
+}
+
+function displayAccountingForNeighbours(x, y, mode) {
+  if (mode === WATER_TILE) {
+    if (grid[y-1][x] === WATER_TILE && grid[y+1][x] === WATER_TILE && grid[y][x-1] === WATER_TILE || 
+            grid[y-1][x] === WATER_TILE && grid[y+1][x] === WATER_TILE && grid[y][x+1] === WATER_TILE ||
+            grid[y-1][x] === WATER_TILE && grid[y][x+1] === WATER_TILE && grid[y][x-1] === WATER_TILE ||
+          grid[y][x+1] === WATER_TILE && grid[y+1][x] === WATER_TILE && grid[y][x-1] === WATER_TILE) {
+      image(waterSurroundImg, x * cellSize, y * cellSize, cellSize, cellSize);
+    }
+    else if (true) {
+      
+    }
+  }
 }
