@@ -153,15 +153,8 @@ function displayGrid() {
       }
       // if the tile is water
       else if (grid[y][x] === WATER_TILE) {
-        displayAccountingForNeighbours(x, y, WATER_TILE);
-        if (grid[y-1][x] === WATER_TILE && grid[y+1][x] === WATER_TILE && grid[y][x-1] === WATER_TILE && grid[y][x+1] === WATER_TILE) {
-          image(waterImg, x * cellSize, y * cellSize, cellSize, cellSize);
-        }
-        else if (grid[y-1][x] === WATER_TILE && grid[y+1][x] === WATER_TILE && grid[y][x-1] === WATER_TILE && grid[y][x+1] === WATER_TILE) {
-          image(waterSurroundImg, x * cellSize, y * cellSize, cellSize, cellSize);
-        }
         image(grassImg, x * cellSize, y * cellSize, cellSize, cellSize);
-        image(waterImg, x * cellSize, y * cellSize, cellSize, cellSize);
+        displayAccountingForNeighbours(x, y, WATER_TILE);
       }
       // if the tile is a rock
       else if (grid[y][x] === ROCK_TILE) {
@@ -466,13 +459,45 @@ function shiftBackgroundColor() {
 function displayAccountingForNeighbours(x, y, mode) {
   if (mode === WATER_TILE) {
     if (grid[y-1][x] === WATER_TILE && grid[y+1][x] === WATER_TILE && grid[y][x-1] === WATER_TILE || 
-            grid[y-1][x] === WATER_TILE && grid[y+1][x] === WATER_TILE && grid[y][x+1] === WATER_TILE ||
-            grid[y-1][x] === WATER_TILE && grid[y][x+1] === WATER_TILE && grid[y][x-1] === WATER_TILE ||
-          grid[y][x+1] === WATER_TILE && grid[y+1][x] === WATER_TILE && grid[y][x-1] === WATER_TILE) {
+        grid[y-1][x] === WATER_TILE && grid[y+1][x] === WATER_TILE && grid[y][x+1] === WATER_TILE ||
+        grid[y-1][x] === WATER_TILE && grid[y][x+1] === WATER_TILE && grid[y][x-1] === WATER_TILE ||
+        grid[y][x+1] === WATER_TILE && grid[y+1][x] === WATER_TILE && grid[y][x-1] === WATER_TILE) {
       image(waterSurroundImg, x * cellSize, y * cellSize, cellSize, cellSize);
     }
-    else if (true) {
+    else if (grid[y-1][x] === WATER_TILE && grid[y+1][x] === WATER_TILE || 
+            grid[y][x-1] === WATER_TILE && grid[y][x+1] === WATER_TILE || 
+            grid[y+1][x] === WATER_TILE && grid[y][x-1] === WATER_TILE || 
+            grid[y+1][x] === WATER_TILE && grid[y][x+1] === WATER_TILE || 
+            grid[y-1][x] === WATER_TILE && grid[y][x-1] === WATER_TILE || 
+            grid[y-1][x] === WATER_TILE && grid[y][x+1] === WATER_TILE) {
       
+      if (grid[y-1][x] === WATER_TILE && grid[y+1][x] === WATER_TILE || grid[y][x-1] === WATER_TILE && grid[y][x+1] === WATER_TILE) {
+        image(waterSurroundImg, x * cellSize, y * cellSize, cellSize, cellSize);
+      }
+      else if (grid[y+1][x] === WATER_TILE && grid[y][x-1] === WATER_TILE) {
+        imageRotateForGrid(x, y, 180);
+      }
+      else if (grid[y+1][x] === WATER_TILE && grid[y][x+1] === WATER_TILE) {
+        imageRotateForGrid(x, y, 270);
+      }
+      else if (grid[y-1][x] === WATER_TILE && grid[y][x-1] === WATER_TILE) {
+        imageRotateForGrid(x, y, 90);
+      }
+      else if (grid[y-1][x] === WATER_TILE && grid[y][x+1] === WATER_TILE) {
+        image(waterTwoImg, x * cellSize, y * cellSize, cellSize, cellSize);
+      }
     }
   }
+}
+
+function imageRotateForGrid(x, y, degrees) {
+  let tx = x * cellSize + cellSize/2;
+  let ty = y * cellSize + cellSize/2;
+  imageMode(CENTER);
+  angleMode(DEGREES);
+  push();
+  translate(tx, ty);
+  rotate(degrees);
+  image(waterTwoImg, 0, 0, cellSize, cellSize);
+  pop();
 }
