@@ -507,8 +507,13 @@ function displayAccountingForNeighbours(x, y, mode) {
       image(waterSurroundedImg, x * cellSize, y * cellSize, cellSize, cellSize);
     }
     else if (getAdjacent(x, y, WATER_TILE) === 2) {
-      if (grid[y-1][x] === WATER_TILE && grid[y+1][x] === WATER_TILE || grid[y][x-1] === WATER_TILE && grid[y][x+1] === WATER_TILE) {
-        image(waterSurroundedImg, x * cellSize, y * cellSize, cellSize, cellSize);
+      try {
+        if (grid[y-1][x] === WATER_TILE && grid[y+1][x] === WATER_TILE || grid[y][x-1] === WATER_TILE && grid[y][x+1] === WATER_TILE) {
+          image(waterSurroundedImg, x * cellSize, y * cellSize, cellSize, cellSize);
+        }
+      }
+      catch {
+        // nothing needs to happen, if its undefined, then it's certainly not an adjacent water tile
       }
       else if (grid[y+1][x] === WATER_TILE && grid[y][x-1] === WATER_TILE) {
         image(waterTwoDownLeftImg, x * cellSize, y * cellSize, cellSize, cellSize);
@@ -524,16 +529,16 @@ function displayAccountingForNeighbours(x, y, mode) {
       }
     }
     else if (getAdjacent(x, y, WATER_TILE) === 1) {
-      if (grid[y][x-1] !== undefined && grid[y][x-1] === WATER_TILE) {
+      if (grid[y][x-1] === WATER_TILE) {
         image(waterOneLeftImg, x * cellSize, y * cellSize, cellSize, cellSize);
       }
-      if (grid[y][x+1] !== undefined && grid[y][x+1] === WATER_TILE) {
+      if (grid[y][x+1] === WATER_TILE) {
         image(waterOneRightImg, x * cellSize, y * cellSize, cellSize, cellSize);
       }
-      if (grid[y-1][x] !== undefined && grid[y-1][x] === WATER_TILE) {
+      if (grid[y-1][x] === WATER_TILE) {
         image(waterOneTopImg, x * cellSize, y * cellSize, cellSize, cellSize);
       }
-      if (grid[y+1][x] !== undefined && grid[y+1][x] === WATER_TILE) {
+      if (grid[y+1][x] === WATER_TILE) {
         image(waterOneDownImg, x * cellSize, y * cellSize, cellSize, cellSize);
       }
     }
