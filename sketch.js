@@ -71,27 +71,26 @@ async function setup() {
   grid = generateRandomTerrain(cols, rows);
 
   // load all images
-  grassImg = await loadImage("grass.png");
-  waterImg = await loadImage("water.png");
-  waterOneLeftImg = await loadImage("water-one-left.png");
-  waterOneRightImg = await loadImage("water-one-right.png");
-  waterOneTopImg = await loadImage("water-one-top.png");
-  waterOneDownImg = await loadImage("water-one-down.png");
-  waterTwoUpLeftImg = await loadImage("water-two-up-left.png");
-  waterTwoUpRightImg = await loadImage("water-two-up-right.png");
-  waterTwoDownLeftImg = await loadImage("water-two-down-left.png");
-  waterTwoDownRightImg = await loadImage("water-two-down-right.png");
-  waterSurroundedImg = await loadImage("water-surrounded.png");
-  rockImg = await loadImage("rock.png");
-  fireImg = await loadImage("fire.png");
-  playWizImg = await loadImage("wizard.png");
-  targetImg = await loadImage("target.png");
+  grassImg = await loadImage("assets/grass.png");
+  waterImg = await loadImage("assets/water.png");
+  waterOneLeftImg = await loadImage("assets/water-one-left.png");
+  waterOneRightImg = await loadImage("assets/water-one-right.png");
+  waterOneTopImg = await loadImage("assets/water-one-top.png");
+  waterOneDownImg = await loadImage("assets/water-one-down.png");
+  waterTwoUpLeftImg = await loadImage("assets/water-two-up-left.png");
+  waterTwoUpRightImg = await loadImage("assets/water-two-up-right.png");
+  waterTwoDownLeftImg = await loadImage("assets/water-two-down-left.png");
+  waterTwoDownRightImg = await loadImage("assets/water-two-down-right.png");
+  waterSurroundedImg = await loadImage("assets/water-surrounded.png");
+  rockImg = await loadImage("assets/rock.png");
+  fireImg = await loadImage("assets/fire.png");
+  playWizImg = await loadImage("assets/wizard.png");
+  targetImg = await loadImage("assets/target.png");
 
   // set up the player
   playerChar = new Wizard(10, 19, "wiz");
   // playerChar = new Fighter(10, 19, "fight");
   playerChar.spawn();
-
 }
 
 // DRAW LOOP
@@ -466,25 +465,37 @@ function shiftBackgroundColor() {
 function getAdjacent(x, y, mode) {
   let adjacent = 0;
   if (mode === WATER_TILE) {
-    if (grid[y][x-1] !== undefined) {
+    try {
       if (grid[y][x-1] === WATER_TILE) {
         adjacent++;
       }
     }
-    if (grid[y][x+1] !== undefined) {
+    catch {
+      // nothing needs to happen, if its undefined, then it's certainly not an adjacent water tile
+    }
+    try {
       if (grid[y][x+1] === WATER_TILE) {
         adjacent++;
       }
     }
-    if (grid[y-1][x] !== undefined) {
+    catch {
+      // nothing needs to happen, if its undefined, then it's certainly not an adjacent water tile
+    }
+    try {
       if (grid[y-1][x] === WATER_TILE) {
         adjacent++;
       }
     }
-    if (grid[y+1][x] !== undefined) {
+    catch {
+      // nothing needs to happen, if its undefined, then it's certainly not an adjacent water tile
+    }
+    try {
       if (grid[y+1][x] === WATER_TILE) {
         adjacent++;
       }
+    }
+    catch {
+      // nothing needs to happen, if its undefined, then it's certainly not an adjacent water tile
     }
     return adjacent;
   }
