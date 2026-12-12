@@ -466,7 +466,7 @@ function getAdjacent(x, y, mode) {
   let adjacent = 0;
   if (mode === WATER_TILE) {
     try {
-      if (grid[y][x-1] === WATER_TILE) {
+      if (grid[y][x-1] === WATER_TILE || grid[y][x-1] === PLAYER_ON_TILE && prevTile === WATER_TILE) {
         adjacent++;
       }
     }
@@ -474,7 +474,7 @@ function getAdjacent(x, y, mode) {
       // nothing needs to happen, if its undefined, then it's certainly not an adjacent water tile
     }
     try {
-      if (grid[y][x+1] === WATER_TILE) {
+      if (grid[y][x+1] === WATER_TILE || grid[y][x+1] === PLAYER_ON_TILE && prevTile === WATER_TILE) {
         adjacent++;
       }
     }
@@ -482,7 +482,7 @@ function getAdjacent(x, y, mode) {
       // nothing needs to happen, if its undefined, then it's certainly not an adjacent water tile
     }
     try {
-      if (grid[y-1][x] === WATER_TILE) {
+      if (grid[y-1][x] === WATER_TILE || grid[y-1][x] === PLAYER_ON_TILE && prevTile === WATER_TILE) {
         adjacent++;
       }
     }
@@ -490,7 +490,7 @@ function getAdjacent(x, y, mode) {
       // nothing needs to happen, if its undefined, then it's certainly not an adjacent water tile
     }
     try {
-      if (grid[y+1][x] === WATER_TILE) {
+      if (grid[y+1][x] === WATER_TILE || grid[y+1][x] === PLAYER_ON_TILE && prevTile === WATER_TILE) {
         adjacent++;
       }
     }
@@ -508,38 +508,88 @@ function displayAccountingForNeighbours(x, y, mode) {
     }
     else if (getAdjacent(x, y, WATER_TILE) === 2) {
       try {
-        if (grid[y-1][x] === WATER_TILE && grid[y+1][x] === WATER_TILE || grid[y][x-1] === WATER_TILE && grid[y][x+1] === WATER_TILE) {
+        if ((grid[y-1][x] === WATER_TILE || grid[y-1][x] === PLAYER_ON_TILE && prevTile === WATER_TILE) && (grid[y+1][x] === WATER_TILE || grid[y+1][x] === PLAYER_ON_TILE && prevTile === WATER_TILE) || 
+        (grid[y][x-1] === WATER_TILE || grid[y][x-1] === PLAYER_ON_TILE && prevTile === WATER_TILE) && (grid[y][x+1] === WATER_TILE || grid[y][x+1] === PLAYER_ON_TILE && prevTile === WATER_TILE)) {
           image(waterSurroundedImg, x * cellSize, y * cellSize, cellSize, cellSize);
+          return;
         }
       }
       catch {
         // nothing needs to happen, if its undefined, then it's certainly not an adjacent water tile
       }
-      else if (grid[y+1][x] === WATER_TILE && grid[y][x-1] === WATER_TILE) {
-        image(waterTwoDownLeftImg, x * cellSize, y * cellSize, cellSize, cellSize);
+      try {
+        if (grid[y+1][x] === WATER_TILE && grid[y][x-1] === WATER_TILE) {
+          image(waterTwoDownLeftImg, x * cellSize, y * cellSize, cellSize, cellSize);
+          return;
+        }
       }
-      else if (grid[y+1][x] === WATER_TILE && grid[y][x+1] === WATER_TILE) {
-        image(waterTwoDownRightImg, x * cellSize, y * cellSize, cellSize, cellSize);
+      catch {
+        // nothing needs to happen, if its undefined, then it's certainly not an adjacent water tile
       }
-      else if (grid[y-1][x] === WATER_TILE && grid[y][x-1] === WATER_TILE) {
-        image(waterTwoUpLeftImg, x * cellSize, y * cellSize, cellSize, cellSize);
+      try {
+        if (grid[y+1][x] === WATER_TILE && grid[y][x+1] === WATER_TILE) {
+          image(waterTwoDownRightImg, x * cellSize, y * cellSize, cellSize, cellSize);
+          return;
+        }
       }
-      else if (grid[y-1][x] === WATER_TILE && grid[y][x+1] === WATER_TILE) {
-        image(waterTwoUpRightImg, x * cellSize, y * cellSize, cellSize, cellSize);
+      catch {
+        // nothing needs to happen, if its undefined, then it's certainly not an adjacent water tile
+      }
+      try {
+        if (grid[y-1][x] === WATER_TILE && grid[y][x-1] === WATER_TILE) {
+          image(waterTwoUpLeftImg, x * cellSize, y * cellSize, cellSize, cellSize);
+          return;
+        }
+      }
+      catch {
+        // nothing needs to happen, if its undefined, then it's certainly not an adjacent water tile
+      }
+      try {
+        if (grid[y-1][x] === WATER_TILE && grid[y][x+1] === WATER_TILE) {
+          image(waterTwoUpRightImg, x * cellSize, y * cellSize, cellSize, cellSize);
+          return;
+        }
+      }
+      catch {
+        // nothing needs to happen, if its undefined, then it's certainly not an adjacent water tile
       }
     }
     else if (getAdjacent(x, y, WATER_TILE) === 1) {
-      if (grid[y][x-1] === WATER_TILE) {
-        image(waterOneLeftImg, x * cellSize, y * cellSize, cellSize, cellSize);
+      try {
+        if (grid[y][x-1] === WATER_TILE) {
+          image(waterOneLeftImg, x * cellSize, y * cellSize, cellSize, cellSize);
+          return;
+        }
       }
-      if (grid[y][x+1] === WATER_TILE) {
-        image(waterOneRightImg, x * cellSize, y * cellSize, cellSize, cellSize);
+      catch {
+        // nothing needs to happen, if its undefined, then it's certainly not an adjacent water tile
       }
-      if (grid[y-1][x] === WATER_TILE) {
-        image(waterOneTopImg, x * cellSize, y * cellSize, cellSize, cellSize);
+      try {
+        if (grid[y][x+1] === WATER_TILE) {
+          image(waterOneRightImg, x * cellSize, y * cellSize, cellSize, cellSize);
+          return;
+        }
       }
-      if (grid[y+1][x] === WATER_TILE) {
-        image(waterOneDownImg, x * cellSize, y * cellSize, cellSize, cellSize);
+      catch {
+        // nothing needs to happen, if its undefined, then it's certainly not an adjacent water tile
+      }
+      try {
+        if (grid[y-1][x] === WATER_TILE) {
+          image(waterOneTopImg, x * cellSize, y * cellSize, cellSize, cellSize);
+          return;
+        }
+      }
+      catch {
+        // nothing needs to happen, if its undefined, then it's certainly not an adjacent water tile
+      }
+      try {
+        if (grid[y+1][x] === WATER_TILE) {
+          image(waterOneDownImg, x * cellSize, y * cellSize, cellSize, cellSize);
+          return;
+        }
+      }
+      catch {
+        // nothing needs to happen, if its undefined, then it's certainly not an adjacent water tile
       }
     }
     else {
