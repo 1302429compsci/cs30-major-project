@@ -518,7 +518,7 @@ function displayAccountingForNeighbours(x, y, mode) {
         // nothing needs to happen, if its undefined, then it's certainly not an adjacent water tile
       }
       try {
-        if (grid[y+1][x] === WATER_TILE && grid[y][x-1] === WATER_TILE) {
+        if ((grid[y+1][x] === WATER_TILE || grid[y+1][x] === PLAYER_ON_TILE && prevTile === WATER_TILE) && (grid[y][x-1] === WATER_TILE || grid[y][x-1] === PLAYER_ON_TILE && prevTile === WATER_TILE)) {
           image(waterTwoDownLeftImg, x * cellSize, y * cellSize, cellSize, cellSize);
           return;
         }
@@ -527,7 +527,7 @@ function displayAccountingForNeighbours(x, y, mode) {
         // nothing needs to happen, if its undefined, then it's certainly not an adjacent water tile
       }
       try {
-        if (grid[y+1][x] === WATER_TILE && grid[y][x+1] === WATER_TILE) {
+        if ((grid[y+1][x] === WATER_TILE || grid[y+1][x] === PLAYER_ON_TILE && prevTile === WATER_TILE) && (grid[y][x+1] === WATER_TILE || grid[y][x+1] === PLAYER_ON_TILE && prevTile === WATER_TILE)) {
           image(waterTwoDownRightImg, x * cellSize, y * cellSize, cellSize, cellSize);
           return;
         }
@@ -536,7 +536,7 @@ function displayAccountingForNeighbours(x, y, mode) {
         // nothing needs to happen, if its undefined, then it's certainly not an adjacent water tile
       }
       try {
-        if (grid[y-1][x] === WATER_TILE && grid[y][x-1] === WATER_TILE) {
+        if ((grid[y-1][x] === WATER_TILE || grid[y-1][x] === PLAYER_ON_TILE && prevTile === WATER_TILE) && (grid[y][x-1] === WATER_TILE || grid[y][x-1] === PLAYER_ON_TILE && prevTile === WATER_TILE)) {
           image(waterTwoUpLeftImg, x * cellSize, y * cellSize, cellSize, cellSize);
           return;
         }
@@ -545,7 +545,7 @@ function displayAccountingForNeighbours(x, y, mode) {
         // nothing needs to happen, if its undefined, then it's certainly not an adjacent water tile
       }
       try {
-        if (grid[y-1][x] === WATER_TILE && grid[y][x+1] === WATER_TILE) {
+        if ((grid[y-1][x] === WATER_TILE || grid[y-1][x] === PLAYER_ON_TILE && prevTile === WATER_TILE) && (grid[y][x+1] === WATER_TILE || grid[y][x+1] === PLAYER_ON_TILE && prevTile === WATER_TILE)) {
           image(waterTwoUpRightImg, x * cellSize, y * cellSize, cellSize, cellSize);
           return;
         }
@@ -556,7 +556,7 @@ function displayAccountingForNeighbours(x, y, mode) {
     }
     else if (getAdjacent(x, y, WATER_TILE) === 1) {
       try {
-        if (grid[y][x-1] === WATER_TILE) {
+        if (grid[y][x-1] === WATER_TILE || grid[y][x-1] === PLAYER_ON_TILE && prevTile === WATER_TILE) {
           image(waterOneLeftImg, x * cellSize, y * cellSize, cellSize, cellSize);
           return;
         }
@@ -565,7 +565,7 @@ function displayAccountingForNeighbours(x, y, mode) {
         // nothing needs to happen, if its undefined, then it's certainly not an adjacent water tile
       }
       try {
-        if (grid[y][x+1] === WATER_TILE) {
+        if (grid[y][x+1] === WATER_TILE || grid[y][x+1] === PLAYER_ON_TILE && prevTile === WATER_TILE) {
           image(waterOneRightImg, x * cellSize, y * cellSize, cellSize, cellSize);
           return;
         }
@@ -574,7 +574,7 @@ function displayAccountingForNeighbours(x, y, mode) {
         // nothing needs to happen, if its undefined, then it's certainly not an adjacent water tile
       }
       try {
-        if (grid[y-1][x] === WATER_TILE) {
+        if (grid[y-1][x] === WATER_TILE || grid[y-1][x] === PLAYER_ON_TILE && prevTile === WATER_TILE) {
           image(waterOneTopImg, x * cellSize, y * cellSize, cellSize, cellSize);
           return;
         }
@@ -583,7 +583,7 @@ function displayAccountingForNeighbours(x, y, mode) {
         // nothing needs to happen, if its undefined, then it's certainly not an adjacent water tile
       }
       try {
-        if (grid[y+1][x] === WATER_TILE) {
+        if (grid[y+1][x] === WATER_TILE || grid[y+1][x] === PLAYER_ON_TILE && prevTile === WATER_TILE) {
           image(waterOneDownImg, x * cellSize, y * cellSize, cellSize, cellSize);
           return;
         }
