@@ -8,6 +8,12 @@ class Player {
     this.playX = playX;
     this.playY = playY;
     this.role = role;
+    if (this.role === "wizard") {
+      this.visual = playWizImg;
+    }
+    else if (this.role === "knight") {
+      this.visual = playKnightImg;
+    }
   }
 
   // the movement function
@@ -279,11 +285,11 @@ class Wizard extends Player {
 
 }
 
-class Fighter extends Player {
+class Knight extends Player {
   
   constructor(playX, playY, role) {
     super(playX, playY, role);
-    this.playSpeed = FIGHTER_SPEED;
+    this.playSpeed = KNIGHT_SPEED;
     this.playMaxHp = 500;
     this.playHp = 500;
     this.playMaxMana = 0;
@@ -294,15 +300,15 @@ class Fighter extends Player {
   currentPlayerSpeed() {
     // if swim effect is active
     if (playerAquatic && prevTile === WATER_TILE) {
-      this.playSpeed = FIGHTER_SPEED / 2;
+      this.playSpeed = KNIGHT_SPEED / 2;
     }
     // normal water speed
     else if (prevTile === WATER_TILE) {
-      this.playSpeed = FIGHTER_SPEED * 2;
+      this.playSpeed = KNIGHT_SPEED * 2;
     }
     // normal speed
     else {
-      this.playSpeed = FIGHTER_SPEED;
+      this.playSpeed = KNIGHT_SPEED;
     }
   }
 

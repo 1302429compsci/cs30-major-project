@@ -10,7 +10,7 @@
 
 // constants related to the player
 const WIZARD_SPEED = 500;
-const FIGHTER_SPEED = 250;
+const KNIGHT_SPEED = 250;
 
 // constants relating to grid tiles
 const GRASS_TILE = 0;
@@ -42,9 +42,10 @@ let waterOneLeftImg, waterOneRightImg, waterOneTopImg, waterOneDownImg;
 let waterTwoUpLeftImg, waterTwoUpRightImg, waterTwoDownLeftImg, waterTwoDownRightImg;
 let waterSurroundedImg;
 let rockImg;
+let wetRockImg;
 let fireImg;
 let playWizImg;
-// let playFightImg;
+let playKnightImg;
 let targetImg;
 
 // all player based variables, along with the player's spell target and their previous tile
@@ -83,13 +84,15 @@ async function setup() {
   waterTwoDownRightImg = await loadImage("assets/water-two-down-right.png");
   waterSurroundedImg = await loadImage("assets/water-surrounded.png");
   rockImg = await loadImage("assets/rock.png");
+  wetRockImg = await loadImage("assets/wet-rock.png");
   fireImg = await loadImage("assets/fire.png");
-  playWizImg = await loadImage("assets/wizard.png");
+  playWizImg = await loadImage("assets/player-wizard.png");
+  playKnightImg = await loadImage("assets/player-knight.png");
   targetImg = await loadImage("assets/target.png");
 
   // set up the player
-  playerChar = new Wizard(10, 19, "wiz");
-  // playerChar = new Fighter(10, 19, "fight");
+  // playerChar = new Wizard(10, 19, "wizard");
+  playerChar = new Knight(10, 19, "knight");
   playerChar.spawn();
 }
 
@@ -170,7 +173,7 @@ function displayGrid() {
       else if (grid[y][x] === WET_ROCK_TILE) {
         image(grassImg, x * cellSize, y * cellSize, cellSize, cellSize);
         displayAccountingForNeighbours(x, y, WATER_TILE);
-        image(rockImg, x * cellSize, y * cellSize, cellSize, cellSize);
+        image(wetRockImg, x * cellSize, y * cellSize, cellSize, cellSize);
       }
       // if the tile is on fire
       else if (grid[y][x] === FIRE_TILE) {
@@ -180,18 +183,18 @@ function displayGrid() {
       // if the player is on a grass tile
       else if (grid[y][x] === PLAYER_ON_TILE && prevTile === GRASS_TILE) {
         image(grassImg, x * cellSize, y * cellSize, cellSize, cellSize);
-        image(playWizImg, x * cellSize, y * cellSize, cellSize, cellSize);
+        image(playerChar.visual, x * cellSize, y * cellSize, cellSize, cellSize);
       }
       // if the player is on a water tile
       else if (grid[y][x] === PLAYER_ON_TILE && prevTile === WATER_TILE) {
         image(grassImg, x * cellSize, y * cellSize, cellSize, cellSize);
         displayAccountingForNeighbours(x, y, WATER_TILE);
-        image(playWizImg, x * cellSize, y * cellSize, cellSize, cellSize);
+        image(playerChar.visual, x * cellSize, y * cellSize, cellSize, cellSize);
       }
       // if the player is on a fire tile, which will be a poor decision in future version when I actually add damage
       else if (grid[y][x] === PLAYER_ON_TILE && prevTile === FIRE_TILE) {
         image(grassImg, x * cellSize, y * cellSize, cellSize, cellSize);
-        image(playWizImg, x * cellSize, y * cellSize, cellSize, cellSize);
+        image(playerChar.visual, x * cellSize, y * cellSize, cellSize, cellSize);
         image(fireImg, x * cellSize, y * cellSize, cellSize, cellSize);
       }
 
@@ -219,7 +222,7 @@ function displayTitleScreen() {
   text("PRESS ANY MOUSE BUTTON TO BEGIN", width/2, height/1.2);
 
   // also put an image of a wizard on screen to make the title screen more than just text
-  image(playWizImg, width/2, height/2, width/4, height/4);
+  image(playerChar.visual, width/2, height/2, width/4, height/4);
 
 }
 
@@ -466,7 +469,7 @@ function getAdjacent(x, y, mode) {
   let adjacent = 0;
   if (mode === WATER_TILE) {
     try {
-      if (grid[y][x-1] === WATER_TILE || grid[y][x-1] === PLAYER_ON_TILE && prevTile === WATER_TILE) {
+      if (neighbourWaterChecker(x-1, y)) {
         adjacent++;
       }
     }
@@ -474,7 +477,7 @@ function getAdjacent(x, y, mode) {
       // nothing needs to happen, if its undefined, then it's certainly not an adjacent water tile
     }
     try {
-      if (grid[y][x+1] === WATER_TILE || grid[y][x+1] === PLAYER_ON_TILE && prevTile === WATER_TILE) {
+      if (neighbourWaterChecker(x+1, y)) {
         adjacent++;
       }
     }
@@ -482,7 +485,7 @@ function getAdjacent(x, y, mode) {
       // nothing needs to happen, if its undefined, then it's certainly not an adjacent water tile
     }
     try {
-      if (grid[y-1][x] === WATER_TILE || grid[y-1][x] === PLAYER_ON_TILE && prevTile === WATER_TILE) {
+      if (neighbourWaterChecker(x, y-1)) {
         adjacent++;
       }
     }
@@ -490,7 +493,7 @@ function getAdjacent(x, y, mode) {
       // nothing needs to happen, if its undefined, then it's certainly not an adjacent water tile
     }
     try {
-      if (grid[y+1][x] === WATER_TILE || grid[y+1][x] === PLAYER_ON_TILE && prevTile === WATER_TILE) {
+      if (neighbourWaterChecker(x, y+1)) {
         adjacent++;
       }
     }
@@ -501,6 +504,15 @@ function getAdjacent(x, y, mode) {
   }
 }
 
+function neighbourWaterChecker(x, y) {
+  try {
+    return grid[y][x] === WATER_TILE || grid[y][x] === PLAYER_ON_TILE && prevTile === WATER_TILE || grid[y][x] === WET_ROCK_TILE;
+  }
+  catch {
+    // crickets chirping
+  }
+}
+
 function displayAccountingForNeighbours(x, y, mode) {
   if (mode === WATER_TILE) {
     if (getAdjacent(x, y, WATER_TILE) > 2) {
@@ -508,8 +520,7 @@ function displayAccountingForNeighbours(x, y, mode) {
     }
     else if (getAdjacent(x, y, WATER_TILE) === 2) {
       try {
-        if ((grid[y-1][x] === WATER_TILE || grid[y-1][x] === PLAYER_ON_TILE && prevTile === WATER_TILE) && (grid[y+1][x] === WATER_TILE || grid[y+1][x] === PLAYER_ON_TILE && prevTile === WATER_TILE) || 
-        (grid[y][x-1] === WATER_TILE || grid[y][x-1] === PLAYER_ON_TILE && prevTile === WATER_TILE) && (grid[y][x+1] === WATER_TILE || grid[y][x+1] === PLAYER_ON_TILE && prevTile === WATER_TILE)) {
+        if (neighbourWaterChecker(x, y-1) && neighbourWaterChecker(x, y+1) || neighbourWaterChecker(x-1, y) && neighbourWaterChecker(x+1, y)) {
           image(waterSurroundedImg, x * cellSize, y * cellSize, cellSize, cellSize);
           return;
         }
@@ -518,7 +529,7 @@ function displayAccountingForNeighbours(x, y, mode) {
         // nothing needs to happen, if its undefined, then it's certainly not an adjacent water tile
       }
       try {
-        if ((grid[y+1][x] === WATER_TILE || grid[y+1][x] === PLAYER_ON_TILE && prevTile === WATER_TILE) && (grid[y][x-1] === WATER_TILE || grid[y][x-1] === PLAYER_ON_TILE && prevTile === WATER_TILE)) {
+        if (neighbourWaterChecker(x, y+1) && neighbourWaterChecker(x-1, y)) {
           image(waterTwoDownLeftImg, x * cellSize, y * cellSize, cellSize, cellSize);
           return;
         }
@@ -527,7 +538,7 @@ function displayAccountingForNeighbours(x, y, mode) {
         // nothing needs to happen, if its undefined, then it's certainly not an adjacent water tile
       }
       try {
-        if ((grid[y+1][x] === WATER_TILE || grid[y+1][x] === PLAYER_ON_TILE && prevTile === WATER_TILE) && (grid[y][x+1] === WATER_TILE || grid[y][x+1] === PLAYER_ON_TILE && prevTile === WATER_TILE)) {
+        if (neighbourWaterChecker(x, y+1) && neighbourWaterChecker(x+1, y)) {
           image(waterTwoDownRightImg, x * cellSize, y * cellSize, cellSize, cellSize);
           return;
         }
@@ -536,7 +547,7 @@ function displayAccountingForNeighbours(x, y, mode) {
         // nothing needs to happen, if its undefined, then it's certainly not an adjacent water tile
       }
       try {
-        if ((grid[y-1][x] === WATER_TILE || grid[y-1][x] === PLAYER_ON_TILE && prevTile === WATER_TILE) && (grid[y][x-1] === WATER_TILE || grid[y][x-1] === PLAYER_ON_TILE && prevTile === WATER_TILE)) {
+        if (neighbourWaterChecker(x, y-1) && neighbourWaterChecker(x-1, y)) {
           image(waterTwoUpLeftImg, x * cellSize, y * cellSize, cellSize, cellSize);
           return;
         }
@@ -545,7 +556,7 @@ function displayAccountingForNeighbours(x, y, mode) {
         // nothing needs to happen, if its undefined, then it's certainly not an adjacent water tile
       }
       try {
-        if ((grid[y-1][x] === WATER_TILE || grid[y-1][x] === PLAYER_ON_TILE && prevTile === WATER_TILE) && (grid[y][x+1] === WATER_TILE || grid[y][x+1] === PLAYER_ON_TILE && prevTile === WATER_TILE)) {
+        if (neighbourWaterChecker(x, y-1) && neighbourWaterChecker(x+1, y)) {
           image(waterTwoUpRightImg, x * cellSize, y * cellSize, cellSize, cellSize);
           return;
         }
@@ -556,7 +567,7 @@ function displayAccountingForNeighbours(x, y, mode) {
     }
     else if (getAdjacent(x, y, WATER_TILE) === 1) {
       try {
-        if (grid[y][x-1] === WATER_TILE || grid[y][x-1] === PLAYER_ON_TILE && prevTile === WATER_TILE) {
+        if (neighbourWaterChecker(x-1, y)) {
           image(waterOneLeftImg, x * cellSize, y * cellSize, cellSize, cellSize);
           return;
         }
@@ -565,7 +576,7 @@ function displayAccountingForNeighbours(x, y, mode) {
         // nothing needs to happen, if its undefined, then it's certainly not an adjacent water tile
       }
       try {
-        if (grid[y][x+1] === WATER_TILE || grid[y][x+1] === PLAYER_ON_TILE && prevTile === WATER_TILE) {
+        if (neighbourWaterChecker(x+1, y)) {
           image(waterOneRightImg, x * cellSize, y * cellSize, cellSize, cellSize);
           return;
         }
@@ -574,7 +585,7 @@ function displayAccountingForNeighbours(x, y, mode) {
         // nothing needs to happen, if its undefined, then it's certainly not an adjacent water tile
       }
       try {
-        if (grid[y-1][x] === WATER_TILE || grid[y-1][x] === PLAYER_ON_TILE && prevTile === WATER_TILE) {
+        if (neighbourWaterChecker(x, y-1)) {
           image(waterOneTopImg, x * cellSize, y * cellSize, cellSize, cellSize);
           return;
         }
@@ -583,7 +594,7 @@ function displayAccountingForNeighbours(x, y, mode) {
         // nothing needs to happen, if its undefined, then it's certainly not an adjacent water tile
       }
       try {
-        if (grid[y+1][x] === WATER_TILE || grid[y+1][x] === PLAYER_ON_TILE && prevTile === WATER_TILE) {
+        if (neighbourWaterChecker(x, y+1)) {
           image(waterOneDownImg, x * cellSize, y * cellSize, cellSize, cellSize);
           return;
         }
