@@ -91,9 +91,11 @@ async function setup() {
   targetImg = await loadImage("assets/target.png");
 
   // set up the player
-  // playerChar = new Wizard(10, 19, "wizard");
-  playerChar = new Knight(10, 19, "knight");
+  playerChar = new Wizard(10, 19, "wizard");
+  // playerChar = new Knight(10, 19, "knight");
   playerChar.spawn();
+
+  window.setInterval(playerChar.owieWowieMamaZowie, 50);
 }
 
 // DRAW LOOP
@@ -125,7 +127,7 @@ function displayGameState() {
     background(100, 150, 0);
     displayGrid();
     playerChar.targetingMode();
-    // playerChar.playerStatBars();
+    playerChar.playerStatBars();
   }
   // the game over screen, just the last frame of the playing game screen with game over on it
   else if (gameState === GAME_OVER) {

@@ -49,12 +49,10 @@ class Player {
     playerCanMove = !playerCanMove;
   }
 
-  // // debug for later
-  // spellLine() {
-  //   if (spellTarget.x !== undefined) {
-  //     let targetX = spellTarget.x * cellSize + cellSize/2;
-  //     let targetY = spellTarget.y * cellSize + cellSize/2;
-  //     line(targetX, targetY, this.playX * cellSize + cellSize/2, this.playY * cellSize + cellSize/2);
+  // owieWowieMamaZowie() {
+  //   if (prevTile === FIRE_TILE) {
+  //     this.playHp -= 1;
+  //     console.log(this.playHp);
   //   }
   // }
 
@@ -283,6 +281,13 @@ class Wizard extends Player {
     }
   }
 
+  owieWowieMamaZowie() {
+    if (prevTile === FIRE_TILE) {
+      this.playHp -= 1;
+      console.log(this.playHp);
+    }
+  }
+
 }
 
 class Knight extends Player {
@@ -317,6 +322,10 @@ class Knight extends Player {
     return;
   }
 
+  targetingMode() {
+    return;
+  }
+
   // manage a bunch of currently useless stat bars
   playerStatBars() {
     // the HP bar, fill a background bar behind it with red, then fill their current HP in green
@@ -324,6 +333,13 @@ class Knight extends Player {
     rect(cols * cellSize, 0, cellSize, windowHeight);
     fill(0, 255, 0);
     rect(cols * cellSize, height, cellSize, -height * (this.playHp/this.playMaxHp));
+  }
+
+  owieWowieMamaZowie() {
+    if (prevTile === FIRE_TILE) {
+      this.playHp -= 1;
+      console.log(this.playHp);
+    }
   }
 
 }
