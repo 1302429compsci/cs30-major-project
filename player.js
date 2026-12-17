@@ -8,12 +8,14 @@ class Player {
     this.playX = playX;
     this.playY = playY;
     this.role = role;
+    this.rCount = 0;
     if (this.role === "wizard") {
       this.visual = playWizImg;
     }
     else if (this.role === "knight") {
       this.visual = playKnightImg;
     }
+    window.setInterval(this.playerDetermineHealth, 100);
   }
 
   // the movement function
@@ -49,12 +51,31 @@ class Player {
     playerCanMove = !playerCanMove;
   }
 
-  // owieWowieMamaZowie() {
-  //   if (prevTile === FIRE_TILE) {
-  //     this.playHp -= 1;
-  //     console.log(this.playHp);
-  //   }
-  // }
+  recover() {
+    this.rCount += this.rSpeed;
+    console.log(this.rCount);
+    if (this.rCount >= 5) {
+      if (this.playHp + this.rSpeed * 2 <= this.playMaxHp) {
+        this.playHp += this.rSpeed * 2;
+        this.rCount = 0;
+      }
+      else {
+        this.playHp = this.playMaxHp;
+        this.rCount = 0;
+      }
+    }
+  }
+
+  playerDetermineHealth() {
+    console.log("working");
+    if (prevTile === FIRE_TILE) {
+      playerChar.playHp--;
+      playerChar.rCount = 0;
+    }
+    else if (prevTile !== FIRE_TILE) {
+      playerChar.recover();
+    }
+  }
 
 } // End Player Class
 
@@ -67,6 +88,7 @@ class Wizard extends Player {
     this.playHp = 100;
     this.playMaxMana = 1000;
     this.playMana = 1000;
+    this.rSpeed = 2;
     this.targetType = "none";
   }
 
@@ -281,10 +303,9 @@ class Wizard extends Player {
     }
   }
 
-  owieWowieMamaZowie() {
+  playerDetermineHealth() {
     if (prevTile === FIRE_TILE) {
-      this.playHp -= 1;
-      console.log(this.playHp);
+      playerChar.playHp--;
     }
   }
 
@@ -299,6 +320,7 @@ class Knight extends Player {
     this.playHp = 500;
     this.playMaxMana = 0;
     this.playMana = 0;
+    this.rSpeed = 3;
   }
 
   // determine the move speed of the player, otherwise known as the duration they must wait until they can move
@@ -333,13 +355,6 @@ class Knight extends Player {
     rect(cols * cellSize, 0, cellSize, windowHeight);
     fill(0, 255, 0);
     rect(cols * cellSize, height, cellSize, -height * (this.playHp/this.playMaxHp));
-  }
-
-  owieWowieMamaZowie() {
-    if (prevTile === FIRE_TILE) {
-      this.playHp -= 1;
-      console.log(this.playHp);
-    }
   }
 
 }

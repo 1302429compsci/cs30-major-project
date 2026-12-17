@@ -94,8 +94,6 @@ async function setup() {
   playerChar = new Wizard(10, 19, "wizard");
   // playerChar = new Knight(10, 19, "knight");
   playerChar.spawn();
-
-  window.setInterval(playerChar.owieWowieMamaZowie, 50);
 }
 
 // DRAW LOOP
