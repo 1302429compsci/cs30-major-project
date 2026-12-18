@@ -22,6 +22,7 @@ const PLAYER_ON_TILE = 99;
 
 // constants relating to gameState
 const TITLE_SCREEN = "title screen";
+const SELECT_SCREEN = "select screen";
 const PLAYING_GAME = "playing game";
 const GAME_OVER = "game over";
 
@@ -55,6 +56,7 @@ let playerAquatic = false;
 let playerAnIdiot = false;
 let spellTarget = {x: undefined, y: undefined};
 let prevTile;
+let roleSelect = 1;
 
 // the setup function, where certain variables gain their values
 async function setup() {
@@ -89,11 +91,6 @@ async function setup() {
   playWizImg = await loadImage("assets/player-wizard.png");
   playKnightImg = await loadImage("assets/player-knight.png");
   targetImg = await loadImage("assets/target.png");
-
-  // set up the player
-  playerChar = new Wizard(10, 19, "wizard");
-  // playerChar = new Knight(10, 19, "knight");
-  playerChar.spawn();
 }
 
 // DRAW LOOP
@@ -119,6 +116,11 @@ function displayGameState() {
     background(backgroundColors.red, backgroundColors.green, backgroundColors.blue);
     shiftBackgroundColor();
     displayTitleScreen();
+  }
+  if (gameState === SELECT_SCREEN) {
+    background(backgroundColors.red, backgroundColors.green, backgroundColors.blue);
+    shiftBackgroundColor();
+    manageSelectScreen();
   }
   // playing the game, where the background color is set, and the grid is displayed, along with a bunch of useless stat bars
   else if (gameState === PLAYING_GAME) {
@@ -222,7 +224,31 @@ function displayTitleScreen() {
   text("PRESS ANY MOUSE BUTTON TO BEGIN", width/2, height/1.2);
 
   // also put an image of a wizard on screen to make the title screen more than just text
-  image(playerChar.visual, width/2, height/2, width/4, height/4);
+  image(playWizImg, width/2, height/2, width/4, height/4);
+
+}
+
+// display the title screen
+function manageSelectScreen() {
+
+  // redefine images to use their center as their origin
+  imageMode(CENTER);
+
+  // put a bunch of text on screen
+  textSize(Math.min(width, height)/12);
+  text("SELECT YOUR ROLE", width/2, height/10);
+  textSize(Math.min(width, height)/35);
+  text("USE THE SCROLL WHEEL TO SWITCH BETWEEN EACH ROLE, AND SELECT WITH LEFT CLICK", width/2, height/5);
+
+  // put the images of each class on screen, and make whichever they're currently selecting bigger and centered
+  if (roleSelect === 1) {
+    image(playWizImg, width/2, height/2, width/4, height/4);
+    image(playKnightImg, width/1.25, height/2, width/6, height/6);
+  }
+  else {
+    image(playKnightImg, width/2, height/2, width/4, height/4);
+    image(playWizImg, width/4, height/2, width/6, height/6);
+  }
 
 }
 
@@ -359,15 +385,17 @@ function keyPressed() {
   if (gameState === PLAYING_GAME) {
 
     // if E was pressed, cast a spell
-    if (key === "e") {
-      let spellCast = prompt("Abracadabra alakazam you cast:");
-      playerChar.castSpell(spellCast);
-    }
-    if (keyIsDown("1")) {
-      playerChar.targetType = "line";
-    }
-    if (keyIsDown("2")) {
-      playerChar.targetType = "AoE";
+    if (playerChar.role === "wizard") {
+      if (key === "e") {
+        let spellCast = prompt("Abracadabra alakazam you cast:");
+        playerChar.castSpell(spellCast);
+      }
+      if (keyIsDown("1")) {
+        playerChar.targetType = "line";
+      }
+      if (keyIsDown("2")) {
+        playerChar.targetType = "AoE";
+      }
     }
     // if W and D were pressed move diagonally right up
     if (keyIsDown("w") && keyIsDown("d")) {
@@ -410,7 +438,17 @@ function keyPressed() {
 function mousePressed() {
   // if on the title screen, then start the game
   if (gameState === TITLE_SCREEN) {
+    gameState = SELECT_SCREEN;
+  }
+  else if (gameState === SELECT_SCREEN) {
     gameState = PLAYING_GAME;
+    if (roleSelect === 1) {
+      playerChar = new Wizard(10, 19, "wizard");
+    }
+    else {
+      playerChar = new Knight(10, 19, "knight");
+    }
+    playerChar.spawn();
   }
   // if the game has started, check for what kind of button it was
   else if (gameState === PLAYING_GAME) {
@@ -423,6 +461,17 @@ function mousePressed() {
     else if (mouseButton.center) {
       let spellCast = prompt("Abracadabra alakazam you cast:");
       playerChar.castSpell(spellCast);
+    }
+  }
+}
+
+function mouseWheel(event) {
+  if (gameState === SELECT_SCREEN) {
+    if (event.deltaY > 0) {
+      roleSelect = 1;
+    }
+    else {
+      roleSelect = 2;
     }
   }
 }

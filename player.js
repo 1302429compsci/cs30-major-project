@@ -15,7 +15,7 @@ class Player {
     else if (this.role === "knight") {
       this.visual = playKnightImg;
     }
-    window.setInterval(this.playerDetermineHealth, 100);
+    window.setInterval(this.playerDetermineHealth, 50);
   }
 
   // the movement function
@@ -51,23 +51,7 @@ class Player {
     playerCanMove = !playerCanMove;
   }
 
-  recover() {
-    this.rCount += this.rSpeed;
-    console.log(this.rCount);
-    if (this.rCount >= 5) {
-      if (this.playHp + this.rSpeed * 2 <= this.playMaxHp) {
-        this.playHp += this.rSpeed * 2;
-        this.rCount = 0;
-      }
-      else {
-        this.playHp = this.playMaxHp;
-        this.rCount = 0;
-      }
-    }
-  }
-
   playerDetermineHealth() {
-    console.log("working");
     if (prevTile === FIRE_TILE) {
       playerChar.playHp--;
       playerChar.rCount = 0;
@@ -303,9 +287,17 @@ class Wizard extends Player {
     }
   }
 
-  playerDetermineHealth() {
-    if (prevTile === FIRE_TILE) {
-      playerChar.playHp--;
+  recover() {
+    this.rCount += this.rSpeed;
+    if (this.rCount >= 50/this.rSpeed) {
+      if (this.playHp + this.rSpeed <= this.playMaxHp) {
+        this.playHp += this.rSpeed;
+        this.rCount = 0;
+      }
+      else {
+        this.playHp = this.playMaxHp;
+        this.rCount = 0;
+      }
     }
   }
 
@@ -355,6 +347,20 @@ class Knight extends Player {
     rect(cols * cellSize, 0, cellSize, windowHeight);
     fill(0, 255, 0);
     rect(cols * cellSize, height, cellSize, -height * (this.playHp/this.playMaxHp));
+  }
+
+  recover() {
+    this.rCount += this.rSpeed;
+    if (this.rCount >= 48/this.rSpeed) {
+      if (this.playHp + this.rSpeed <= this.playMaxHp) {
+        this.playHp += this.rSpeed;
+        this.rCount = 0;
+      }
+      else {
+        this.playHp = this.playMaxHp;
+        this.rCount = 0;
+      }
+    }
   }
 
 }
